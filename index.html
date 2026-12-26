@@ -34,54 +34,91 @@
     }
   </style>
 </head>
-<body class="bg-white text-slate-800 font-sans antialiased pb-20 md:pb-0">
+<body class="bg-white text-slate-800 font-sans antialiased">
 
-  <!-- Top Navigation Bar (Malaka-inspired) -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#beranda" class="flex items-center gap-3 shrink-0">
-        <div class="w-10 h-10 rounded-lg border border-slate-200 overflow-hidden flex items-center justify-center">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 grid grid-cols-3 items-center md:flex md:justify-between gap-4">
+      <!-- Mobile Left Logo (no frame) -->
+      <div class="flex items-center md:hidden">
+        <a href="#beranda" class="inline-flex items-center shrink-0" aria-label="Beranda PT. Wama & Son">
           <img
             src="./logo-wamaandson.jpg"
             alt="Logo PT. Wama & Son"
-            class="w-full h-full object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            class="h-9 w-auto object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
           />
-          <span class="hidden w-full h-full items-center justify-center text-xs font-bold text-slate-700">W&amp;S</span>
-        </div>
-        <div>
-          <span class="block text-base font-bold text-slate-900 leading-tight">PT. Wama &amp; Son</span>
-        </div>
+          <span class="hidden items-center text-xs font-bold text-white">W&amp;S</span>
+        </a>
+      </div>
+
+      <!-- Brand Link (Centered on mobile, left-aligned on desktop) -->
+      <a href="#beranda" class="flex items-center justify-center md:justify-start gap-3 shrink-0">
+        <img
+          src="./logo-wamaandson.jpg"
+          alt="Logo PT. Wama & Son"
+          class="hidden md:block h-10 w-auto object-contain"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+        />
+        <span class="hidden items-center text-xs font-bold text-white">W&amp;S</span>
+        <span class="block text-lg sm:text-xl md:text-2xl font-bold text-white leading-tight whitespace-nowrap">
+          PT. Wama &amp; Son
+        </span>
       </a>
 
       <!-- Desktop Menu -->
-      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600">
-        <a href="#tentang-kami" class="hover:text-slate-900 transition-colors">Tentang Kami</a>
-        <a href="#services" class="hover:text-slate-900 transition-colors">Services</a>
-        <a href="#proyek" class="hover:text-slate-900 transition-colors">Proyek</a>
-        <a href="#kontak-kami" class="px-4 py-2 rounded-full bg-emerald-800 text-white hover:bg-emerald-900 transition-colors text-xs font-bold">
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#tentang-kami" class="hover:text-white transition-colors">Tentang Kami</a>
+        <a href="#services" class="hover:text-white transition-colors">Services</a>
+        <a href="#proyek" class="hover:text-white transition-colors">Proyek</a>
+        <a href="#kontak-kami" class="px-4 py-2 rounded-full bg-emerald-700 text-white hover:bg-emerald-600 transition-colors text-xs font-bold">
           Kontak Kami
         </a>
       </nav>
+
+      <!-- Mobile Burger Button (Right) -->
+      <div class="flex items-center justify-end md:hidden">
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="p-2 rounded-lg text-slate-200 hover:bg-slate-800 transition-colors"
+        >
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[26px]">menu</span>
+        </button>
+      </div>
     </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950 px-4 py-4 space-y-2 text-sm text-slate-200">
+      <a href="#tentang-kami" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-900">Tentang Kami</a>
+      <a href="#services" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-900">Services</a>
+      <a href="#proyek" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-slate-900">Proyek</a>
+      <a href="#kontak-kami" class="mobile-nav-link block py-2.5 px-3 rounded-lg bg-emerald-700 text-white font-bold text-center mt-2">
+        Kontak Kami
+      </a>
+    </nav>
   </header>
 
   <!-- Hero Banner + Overlapping Summary Cards (Malaka Layout) -->
   <section id="beranda" class="relative">
-    <div class="relative min-h-[430px] md:min-h-[500px] flex items-center overflow-hidden bg-slate-900">
+    <div class="relative min-h-[430px] md:min-h-[500px] flex items-center overflow-hidden bg-slate-950">
       <img
         src="./hero-banner.jpg"
         alt="Banner Proyek PT. Wama & Son Lhokseumawe"
-        class="absolute inset-0 w-full h-full object-cover object-center opacity-55"/>
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+      />
       <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/40 to-slate-950/0"></div>
 
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 w-full">
         <div class="max-w-2xl space-y-5">
-         <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight tracking-tight">
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight tracking-tight">
             Merintis Keunggulan dalam Pengadaan Barang &amp; Jasa serta Konstruksi Industri
           </h1>
-          <p class="text-slate-200 text-base sm:text-lg leading-relaxed">           
-         PT. Wama &amp; Son menghadirkan solusi <strong>Pengadaan & Konstruksi</strong> terintegrasi dengan standar <strong>EPC Global</strong>, mengutamakan keselamatan kerja, dan menjamin keandalan operasional di setiap proyek.
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+            PT. Wama &amp; Son menghadirkan solusi <strong>Pengadaan &amp; Konstruksi</strong> terintegrasi dengan standar <strong>EPC Global</strong>, mengutamakan keselamatan kerja, dan menjamin keandalan operasional di setiap proyek.
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="#services" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-bold transition-colors">
@@ -110,216 +147,4 @@
       <div class="flex items-start gap-3">
         <span class="material-symbols-outlined text-slate-500 mt-0.5">health_and_safety</span>
         <div>
-          <h2 class="text-sm font-bold text-slate-900">Kerangka K3 / HSE</h2>
-          <p class="text-xs text-slate-600 mt-1">Dokumentasi keselamatan kerja yang selaras dengan kebutuhan proyek energi.</p>
-        </div>
-      </div>
-      <div class="flex items-start gap-3">
-        <span class="material-symbols-outlined text-slate-500 mt-0.5">block</span>
-        <div>
-          <h2 class="text-sm font-bold text-slate-900">Fokus Tanpa Logistik &amp; Mob</h2>
-          <p class="text-xs text-slate-600 mt-1">Tidak menyediakan jasa logistik dan mobilisasi agar eksekusi tetap terarah.</p>
-        </div>
-      </div>
-      <div class="flex items-start gap-3">
-        <span class="material-symbols-outlined text-slate-500 mt-0.5">request_quote</span>
-        <div>
-          <h2 class="text-sm font-bold text-slate-900">Respons Komersial Terukur</h2>
-          <p class="text-xs text-slate-600 mt-1">Penyiapan profil, dokumen K3, dan penawaran teknis sesuai kebutuhan tender.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Page 1: Tentang Kami -->
-  <section id="tentang-kami" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-slate-100">
-    <div class="grid md:grid-cols-12 gap-8 items-start">
-      <div class="md:col-span-5 space-y-2">
-        <span class="text-xs uppercase tracking-wider text-slate-500">Halaman · Tentang Kami</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Profil PT. Wama &amp; Son</h2>
-        <p class="text-sm text-slate-500">Dipimpin oleh T. Iskandar sebagai Direktur di Lhokseumawe, Aceh.</p>
-      </div>
-      <div class="md:col-span-7 space-y-4 text-slate-600 leading-relaxed">
-        <p>
-          <strong>PT. Wama &amp; Son</strong> memposisikan diri untuk memasuki sektor rekayasa (<em>engineering</em>) dimulai sebagai <strong>Local PC Contractor</strong>. Pendekatan ini dirancang agar mitra proyek memperoleh dukungan pengadaan dan konstruksi lokal yang memahami karakter wilayah Aceh.
-        </p>
-        <p>
-          Pilar utama kami adalah layanan <strong>Landman untuk OEM Internasional</strong>—menjembatani komunikasi teknis, kesiapan area, serta hubungan pemangku kepentingan di tingkat daerah. Sesuai kebijakan perusahaan, kami <strong>tidak menangani logistik dan mobilisasi</strong>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Page 2: Services -->
-  <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-slate-100">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
-      <div>
-        <span class="text-xs uppercase tracking-wider text-slate-500">Halaman · Services</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Layanan Utama</h2>
-      </div>
-      <p class="text-xs text-slate-500">Cakupan terfokus: Local PC, Landman OEM, dan dukungan komersial alat berat.</p>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="rounded-2xl border border-slate-200 p-6 flex flex-col gap-3">
-        <span class="material-symbols-outlined text-slate-500">engineering</span>
-        <h3 class="text-lg font-bold text-slate-900">Local PC Contractor</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Eksekusi pengadaan dan konstruksi lokal untuk fasilitas, infrastruktur pendukung, dan pekerjaan rekayasa di Aceh.
-        </p>
-        <p class="mt-auto pt-3 border-t border-slate-100 text-xs text-slate-500">Tahap awal masuk sektor engineering</p>
-      </div>
-
-      <div id="landman-oem" class="rounded-2xl border border-slate-300 p-6 flex flex-col gap-3">
-        <span class="material-symbols-outlined text-slate-600">handshake</span>
-        <h3 class="text-lg font-bold text-slate-900">Landman untuk OEM Internasional</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Representasi lokal, pemetaan pemangku kepentingan, dan koordinasi lapangan bagi OEM internasional di proyek migas &amp; energi.
-        </p>
-        <p class="mt-auto pt-3 border-t border-slate-100 text-xs text-slate-500">Fokus diferensiasi utama</p>
-      </div>
-
-      <div class="rounded-2xl border border-slate-200 p-6 flex flex-col gap-3">
-        <span class="material-symbols-outlined text-slate-500">precision_manufacturing</span>
-        <h3 class="text-lg font-bold text-slate-900">Kuotasi Alat Berat &amp; K3</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Penyiapan penawaran komersial alat berat (seperti referensi 600T Mobile Crane &amp; 500T Crawler Crane) serta paket dokumen K3/HSE.
-        </p>
-        <p class="mt-auto pt-3 border-t border-slate-100 text-xs text-slate-500">Tanpa cakupan logistik &amp; mobilisasi</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Page 3: Proyek -->
-  <section id="proyek" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-slate-100">
-    <div class="mb-8">
-      <span class="text-xs uppercase tracking-wider text-slate-500">Halaman · Proyek</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Fokus Proyek &amp; Referensi Kesiapan</h2>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="rounded-2xl border border-slate-200 p-6 space-y-2">
-        <div class="flex items-center justify-between text-xs text-slate-500">
-          <span>Selat Andaman · Aceh / Sumut</span>
-          <span class="px-2.5 py-0.5 rounded-full border border-slate-200">Target Proyek</span>
-        </div>
-        <h3 class="text-lg font-bold text-slate-900">Dukungan Tangkulo-1 &amp; Rantai Pasok EPC</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Penyiapan profil perusahaan, dokumentasi K3/HSE, serta koordinasi kesiapan kontraktor lokal untuk kebutuhan proyek di kawasan lepas pantai Selat Andaman.
-        </p>
-      </div>
-
-      <div class="rounded-2xl border border-slate-200 p-6 space-y-2">
-        <div class="flex items-center justify-between text-xs text-slate-500">
-          <span>Lhokseumawe &amp; Sekitarnya</span>
-          <span class="px-2.5 py-0.5 rounded-full border border-slate-200">Komersial</span>
-        </div>
-        <h3 class="text-lg font-bold text-slate-900">Representasi Landman &amp; Paket Penawaran Teknis</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Pendampingan komunikasi pemangku kepentingan dan penyusunan proposal/kuotasi komersial untuk mitra kontraktor serta OEM internasional.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Page 4: Kontak Kami -->
-  <section id="kontak-kami" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-    <div class="grid md:grid-cols-12 gap-8 items-start">
-      <div class="md:col-span-6 space-y-3">
-        <span class="text-xs uppercase tracking-wider text-slate-500">Halaman · Kontak Kami</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Mulai Diskusi Proyek</h2>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Hubungi manajemen PT. Wama &amp; Son untuk kebutuhan representasi Landman OEM, kemitraan Local PC Contractor, atau permintaan dokumen profil &amp; K3.
-        </p>
-      </div>
-
-      <div class="md:col-span-6 rounded-2xl border border-slate-200 p-6 space-y-4">
-        <div class="flex items-start gap-3">
-          <span class="material-symbols-outlined text-slate-500">person</span>
-          <div>
-            <p class="text-xs text-slate-500">Direktur</p>
-            <p class="text-sm font-bold text-slate-900">T. Iskandar</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-3 border-t border-slate-100 pt-4">
-          <span class="material-symbols-outlined text-slate-500">location_on</span>
-          <div>
-            <p class="text-xs text-slate-500">Basis Operasional</p>
-            <p class="text-sm text-slate-800">Lhokseumawe, Aceh, Indonesia</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-3 border-t border-slate-100 pt-4">
-          <span class="material-symbols-outlined text-slate-500">mail</span>
-          <div>
-            <p class="text-xs text-slate-500">Email Resmi</p>
-            <a href="mailto:info@wamaandson.co.id" class="text-sm text-slate-900 underline underline-offset-4">info@wamaandson.co.id</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Complete Footer -->
-  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
-      <div class="space-y-3">
-        <div class="flex items-center gap-2.5">
-          <img src="./logo-wamaandson.jpg" alt="Logo PT. Wama & Son" class="w-8 h-8 rounded bg-white object-contain p-0.5" />
-          <span class="font-bold text-white">PT. Wama &amp; Son</span>
-        </div>
-        <p class="text-xs text-slate-400 leading-relaxed">
-          Local PC Contractor &amp; Landman Services berbasis di Lhokseumawe, Aceh. Fokus pada representasi OEM internasional tanpa layanan logistik &amp; mobilisasi.
-        </p>
-      </div>
-
-      <div class="space-y-2">
-        <p class="text-xs font-bold uppercase tracking-wider text-white">Navigasi</p>
-        <ul class="space-y-1.5 text-xs text-slate-400">
-          <li><a href="#tentang-kami" class="hover:text-white">Tentang Kami</a></li>
-          <li><a href="#services" class="hover:text-white">Services</a></li>
-          <li><a href="#proyek" class="hover:text-white">Proyek</a></li>
-          <li><a href="#kontak-kami" class="hover:text-white">Kontak Kami</a></li>
-        </ul>
-      </div>
-
-      <div class="space-y-2">
-        <p class="text-xs font-bold uppercase tracking-wider text-white">Layanan</p>
-        <ul class="space-y-1.5 text-xs text-slate-400">
-          <li>Local PC Contracting</li>
-          <li>Landman untuk OEM Internasional</li>
-          <li>K3 / HSE Compliance Support</li>
-          <li>Referensi Kuotasi Alat Berat</li>
-        </ul>
-      </div>
-
-      <div class="space-y-2">
-        <p class="text-xs font-bold uppercase tracking-wider text-white">Kontak</p>
-        <ul class="space-y-1.5 text-xs text-slate-400">
-          <li>Direktur: T. Iskandar</li>
-          <li>Lhokseumawe, Aceh</li>
-          <li><a href="mailto:info@wamaandson.co.id" class="hover:text-white">info@wamaandson.co.id</a></li>
-          <li><a href="https://wamaandson.github.io/" class="hover:text-white">wamaandson.github.io</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="border-t border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-        <p>&copy; 2026 PT. Wama &amp; Son. Hak cipta dilindungi.</p>
-        <p>Migrasi dari Google Sites ke GitHub Pages</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Sticky Mobile Bottom CTA Bar -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 px-4 py-3 flex items-center gap-3">
-    <a href="#services" class="flex-1 text-center py-2.5 rounded-full border border-slate-300 text-xs font-bold text-slate-700">
-      Services
-    </a>
-    <a href="#kontak-kami" class="flex-1 text-center py-2.5 rounded-full bg-emerald-800 text-xs font-bold text-white">
-      Kontak Kami
-    </a>
-  </div>
-
-</body>
-</html>
+          <h2 class="text-
