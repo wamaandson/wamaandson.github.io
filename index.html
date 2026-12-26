@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT. Wama &amp; Son | Local PC Contractor &amp; Landman Services — Lhokseumawe</title>
+  <meta name="description" content="PT. Wama & Son adalah Local PC Contractor di Lhokseumawe, Aceh, dengan fokus pada layanan Landman untuk OEM Internasional, dukungan proyek energi/migas, dan kepatuhan K3/HSE." />
+  <link rel="canonical" href="https://wamaandson.github.io/" />
+
+  <!-- Google Fonts: Lato & Material Symbols Outlined -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Lato', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased pb-20 md:pb-0">
+
+  <!-- Top Navigation Bar (Malaka-inspired) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-lg border border-slate-200 overflow-hidden flex items-center justify-center">
+          <img
+            src="./logo-wamaandson.jpg"
+            alt="Logo PT. Wama & Son"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="hidden w-full h-full items-center justify-center text-xs font-bold text-slate-700">W&amp;S</span>
+        </div>
+        <div>
+          <span class="block text-base font-bold text-slate-900 leading-tight">PT. Wama &amp; Son</span>
+          <span class="block text-[11px] font-normal text-slate-500 leading-tight">Local PC Contractor · Lhokseumawe</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+        <a href="#tentang-kami" class="hover:text-slate-900 transition-colors">Tentang Kami</a>
+        <a href="#services" class="hover:text-slate-900 transition-colors">Services</a>
+        <a href="#proyek" class="hover:text-slate-900 transition-colors">Proyek</a>
+        <a href="#kontak-kami" class="px-4 py-2 rounded-full bg-emerald-800 text-white hover:bg-emerald-900 transition-colors text-xs font-bold">
+          Kontak Kami
+        </a>
+      </nav>
+    </div>
+
+    <!-- Horizontal Scrollable Pills -->
+    <div class="border-t border-slate-100 bg-white">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <a href="#tentang-kami" class="shrink-0 px-3.5 py-1 rounded-full border border-slate-300 text-xs text-slate-600 hover:border-slate-800 hover:text-slate-900">Tentang Kami</a>
+        <a href="#services" class="shrink-0 px-3.5 py-1 rounded-full border border-slate-300 text-xs text-slate-600 hover:border-slate-800 hover:text-slate-900">Services</a>
+        <a href="#proyek" class="shrink-0 px-3.5 py-1 rounded-full border border-slate-300 text-xs text-slate-600 hover:border-slate-800 hover:text-slate-900">Proyek</a>
+        <a href="#landman-oem" class="shrink-0 px-3.5 py-1 rounded-full border border-slate-300 text-xs text-slate-600 hover:border-slate-800 hover:text-slate-900">Landman OEM</a>
+        <a href="#k3-hse" class="shrink-0 px-3.5 py-1 rounded-full border border-slate-300 text-xs text-slate-600 hover:border-slate-800 hover:text-slate-900">K3 / HSE</a>
+        <a href="#kontak-kami" class="shrink-0 px-3.5 py-1 rounded-full border border-slate-300 text-xs text-slate-600 hover:border-slate-800 hover:text-slate-900">Kontak Kami</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner + Overlapping Summary Cards (Malaka Layout) -->
+  <section id="beranda" class="relative">
+    <div class="relative min-h-[430px] md:min-h-[500px] flex items-center overflow-hidden bg-slate-900">
+      <img
+        src="./hero-banner%20.jpg"
+        alt="Banner Proyek PT. Wama & Son Lhokseumawe"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-950/35"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 w-full">
+        <div class="max-w-2xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/25 text-xs text-slate-200">
+            <span class="material-symbols-outlined text-[16px] text-slate-300">location_on</span>
+            <span>Lhokseumawe, Aceh · Local PC &amp; Landman</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight tracking-tight">
+            Merintis Eksekusi Lokal dalam Rekayasa &amp; Layanan Landman
+          </h1>
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+            PT. Wama &amp; Son memasuki sektor rekayasa sebagai <strong>Local PC Contractor</strong> dengan fokus utama pada representasi <strong>Landman untuk OEM Internasional</strong> dan koordinasi pemangku kepentingan di Aceh—tanpa layanan logistik dan mobilisasi.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#services" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-bold transition-colors">
+              <span>Jelajahi Services</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <a href="#kontak-kami" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-white/40 text-white hover:bg-white/10 text-sm font-bold transition-colors">
+              <span>Hubungi Tim Kami</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Metric / Highlight Cards -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 -mt-10 relative z-20">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <p class="text-xs text-slate-500">Posisi Sektor</p>
+          <p class="text-xl sm:text-2xl font-black text-slate-900 mt-1">Local PC</p>
+          <p class="text-xs text-slate-600 mt-1">Procurement &amp; Construction lokal di Aceh.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <p class="text-xs text-slate-500">Spesialisasi Utama</p>
+          <p class="text-xl sm:text-2xl font-black text-slate-900 mt-1">Landman OEM</p>
+          <p class="text-xs text-slate-600 mt-1">Pendampingan pemangku kepentingan internasional.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <p class="text-xs text-slate-500">Kapasitas Alat</p>
+          <p class="text-xl sm:text-2xl font-black text-slate-900 mt-1">500T–600T</p>
+          <p class="text-xs text-slate-600 mt-1">Referensi kuotasi crane sesuai spesifikasi.</p>
+        </div>
+        <div id="k3-hse" class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+          <p class="text-xs text-slate-500">Standar K3</p>
+          <p class="text-xl sm:text-2xl font-black text-slate-900 mt-1">HSE / K3</p>
+          <p class="text-xs text-slate-600 mt-1">Kepatuhan keselamatan kerja &amp; area proyek.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Value Strip (Malaka-inspired) -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-b border-slate-100">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-slate-500 mt-0.5">verified</span>
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Jejaring Lokal Lhokseumawe</h2>
+          <p class="text-xs text-slate-600 mt-1">Koordinasi lapangan, perizinan sosial, dan komunikasi pemangku kepentingan.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-slate-500 mt-0.5">health_and_safety</span>
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Kerangka K3 / HSE</h2>
+          <p class="text-xs text-slate-600 mt-1">Dokumentasi keselamatan kerja yang selaras dengan kebutuhan proyek energi.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-slate-500 mt-0.5">block</span>
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Fokus Tanpa Logistik &amp; Mob</h2>
+          <p class="text-xs text-slate-600 mt-1">Tidak menyediakan jasa logistik dan mobilisasi agar eksekusi tetap terarah.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-slate-500 mt-0.5">request_quote</span>
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Respons Komersial Terukur</h2>
+          <p class="text-xs text-slate-600 mt-1">Penyiapan profil, dokumen K3, dan penawaran teknis sesuai kebutuhan tender.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page 1: Tentang Kami -->
+  <section id="tentang-kami" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-slate-100">
+    <div class="grid md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-5 space-y-2">
+        <span class="text-xs uppercase tracking-wider text-slate-500">Halaman · Tentang Kami</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Profil PT. Wama &amp; Son</h2>
+        <p class="text-sm text-slate-500">Dipimpin oleh T. Iskandar sebagai Direktur di Lhokseumawe, Aceh.</p>
+      </div>
+      <div class="md:col-span-7 space-y-4 text-slate-600 leading-relaxed">
+        <p>
+          <strong>PT. Wama &amp; Son</strong> memposisikan diri untuk memasuki sektor rekayasa (<em>engineering</em>) dimulai sebagai <strong>Local PC Contractor</strong>. Pendekatan ini dirancang agar mitra proyek memperoleh dukungan pengadaan dan konstruksi lokal yang memahami karakter wilayah Aceh.
+        </p>
+        <p>
+          Pilar utama kami adalah layanan <strong>Landman untuk OEM Internasional</strong>—menjembatani komunikasi teknis, kesiapan area, serta hubungan pemangku kepentingan di tingkat daerah. Sesuai kebijakan perusahaan, kami <strong>tidak menangani logistik dan mobilisasi</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page 2: Services -->
+  <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-slate-100">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+      <div>
+        <span class="text-xs uppercase tracking-wider text-slate-500">Halaman · Services</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Layanan Utama</h2>
+      </div>
+      <p class="text-xs text-slate-500">Cakupan terfokus: Local PC, Landman OEM, dan dukungan komersial alat berat.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl border border-slate-200 p-6 flex flex-col gap-3">
+        <span class="material-symbols-outlined text-slate-500">engineering</span>
+        <h3 class="text-lg font-bold text-slate-900">Local PC Contractor</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Eksekusi pengadaan dan konstruksi lokal untuk fasilitas, infrastruktur pendukung, dan pekerjaan rekayasa di Aceh.
+        </p>
+        <p class="mt-auto pt-3 border-t border-slate-100 text-xs text-slate-500">Tahap awal masuk sektor engineering</p>
+      </div>
+
+      <div id="landman-oem" class="rounded-2xl border border-slate-300 p-6 flex flex-col gap-3">
+        <span class="material-symbols-outlined text-slate-600">handshake</span>
+        <h3 class="text-lg font-bold text-slate-900">Landman untuk OEM Internasional</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Representasi lokal, pemetaan pemangku kepentingan, dan koordinasi lapangan bagi OEM internasional di proyek migas &amp; energi.
+        </p>
+        <p class="mt-auto pt-3 border-t border-slate-100 text-xs text-slate-500">Fokus diferensiasi utama</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 p-6 flex flex-col gap-3">
+        <span class="material-symbols-outlined text-slate-500">precision_manufacturing</span>
+        <h3 class="text-lg font-bold text-slate-900">Kuotasi Alat Berat &amp; K3</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Penyiapan penawaran komersial alat berat (seperti referensi 600T Mobile Crane &amp; 500T Crawler Crane) serta paket dokumen K3/HSE.
+        </p>
+        <p class="mt-auto pt-3 border-t border-slate-100 text-xs text-slate-500">Tanpa cakupan logistik &amp; mobilisasi</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page 3: Proyek -->
+  <section id="proyek" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-slate-100">
+    <div class="mb-8">
+      <span class="text-xs uppercase tracking-wider text-slate-500">Halaman · Proyek</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Fokus Proyek &amp; Referensi Kesiapan</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-slate-200 p-6 space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span>Selat Andaman · Aceh / Sumut</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-slate-200">Target Proyek</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Dukungan Tangkulo-1 &amp; Rantai Pasok EPC</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Penyiapan profil perusahaan, dokumentasi K3/HSE, serta koordinasi kesiapan kontraktor lokal untuk kebutuhan proyek di kawasan lepas pantai Selat Andaman.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 p-6 space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span>Lhokseumawe &amp; Sekitarnya</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-slate-200">Komersial</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Representasi Landman &amp; Paket Penawaran Teknis</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Pendampingan komunikasi pemangku kepentingan dan penyusunan proposal/kuotasi komersial untuk mitra kontraktor serta OEM internasional.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page 4: Kontak Kami -->
+  <section id="kontak-kami" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="grid md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-6 space-y-3">
+        <span class="text-xs uppercase tracking-wider text-slate-500">Halaman · Kontak Kami</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Mulai Diskusi Proyek</h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Hubungi manajemen PT. Wama &amp; Son untuk kebutuhan representasi Landman OEM, kemitraan Local PC Contractor, atau permintaan dokumen profil &amp; K3.
+        </p>
+      </div>
+
+      <div class="md:col-span-6 rounded-2xl border border-slate-200 p-6 space-y-4">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-slate-500">person</span>
+          <div>
+            <p class="text-xs text-slate-500">Direktur</p>
+            <p class="text-sm font-bold text-slate-900">T. Iskandar</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 border-t border-slate-100 pt-4">
+          <span class="material-symbols-outlined text-slate-500">location_on</span>
+          <div>
+            <p class="text-xs text-slate-500">Basis Operasional</p>
+            <p class="text-sm text-slate-800">Lhokseumawe, Aceh, Indonesia</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 border-t border-slate-100 pt-4">
+          <span class="material-symbols-outlined text-slate-500">mail</span>
+          <div>
+            <p class="text-xs text-slate-500">Email Resmi</p>
+            <a href="mailto:info@wamaandson.co.id" class="text-sm text-slate-900 underline underline-offset-4">info@wamaandson.co.id</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Footer -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img src="./logo-wamaandson.jpg" alt="Logo PT. Wama & Son" class="w-8 h-8 rounded bg-white object-contain p-0.5" />
+          <span class="font-bold text-white">PT. Wama &amp; Son</span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Local PC Contractor &amp; Landman Services berbasis di Lhokseumawe, Aceh. Fokus pada representasi OEM internasional tanpa layanan logistik &amp; mobilisasi.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-white">Navigasi</p>
+        <ul class="space-y-1.5 text-xs text-slate-400">
+          <li><a href="#tentang-kami" class="hover:text-white">Tentang Kami</a></li>
+          <li><a href="#services" class="hover:text-white">Services</a></li>
+          <li><a href="#proyek" class="hover:text-white">Proyek</a></li>
+          <li><a href="#kontak-kami" class="hover:text-white">Kontak Kami</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-white">Layanan</p>
+        <ul class="space-y-1.5 text-xs text-slate-400">
+          <li>Local PC Contracting</li>
+          <li>Landman untuk OEM Internasional</li>
+          <li>K3 / HSE Compliance Support</li>
+          <li>Referensi Kuotasi Alat Berat</li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-white">Kontak</p>
+        <ul class="space-y-1.5 text-xs text-slate-400">
+          <li>Direktur: T. Iskandar</li>
+          <li>Lhokseumawe, Aceh</li>
+          <li><a href="mailto:info@wamaandson.co.id" class="hover:text-white">info@wamaandson.co.id</a></li>
+          <li><a href="https://wamaandson.github.io/" class="hover:text-white">wamaandson.github.io</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>&copy; 2026 PT. Wama &amp; Son. Hak cipta dilindungi.</p>
+        <p>Migrasi dari Google Sites ke GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom CTA Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 px-4 py-3 flex items-center gap-3">
+    <a href="#services" class="flex-1 text-center py-2.5 rounded-full border border-slate-300 text-xs font-bold text-slate-700">
+      Services
+    </a>
+    <a href="#kontak-kami" class="flex-1 text-center py-2.5 rounded-full bg-emerald-800 text-xs font-bold text-white">
+      Kontak Kami
+    </a>
+  </div>
+
+</body>
+</html>
