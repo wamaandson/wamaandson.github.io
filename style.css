@@ -198,16 +198,24 @@ body {
   padding: 56px 20px; /* sama dengan padding kiri/kanan header */
 }
 
-.hero-title,
-.hero-sub {
-  max-width: 740px;
+.hero-title {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 16px;
+  font-size: var(--hero-title-size);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
 }
 
 .hero-sub {
+  position: relative;
+  z-index: 2;
   margin: 0 0 24px;
   font-size: var(--hero-sub-size);
   line-height: 1.6;
-  color: #FFFFFF;
+  color: #E2E8F0;
   max-width: 600px;
 }
 
