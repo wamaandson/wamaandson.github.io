@@ -9,7 +9,7 @@
   --brand-size: 20px;
   --brand-size-mobile: 17px;
   --hero-min-height: 460px;
-  --hero-title-size: 44px;
+  --hero-title-size: 38px;
   --hero-title-size-mobile: 30px;
   --hero-sub-size: 16px;
 }
@@ -193,7 +193,7 @@ body {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1152px; /* sama dengan .container */
+  max-width: 750px; /* sama dengan .container */
   margin: 0 auto;
   padding: 56px 20px; /* sama dengan padding kiri/kanan header */
 }
@@ -203,7 +203,7 @@ body {
   z-index: 2;
   margin: 0 0 16px;
   font-size: var(--hero-title-size);
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: #FFFFFF;
