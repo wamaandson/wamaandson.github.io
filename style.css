@@ -212,6 +212,7 @@ body {
 .hero-title,
 .hero-sub {
   max-width: 740px;
+  color: #39ff14;
 }
 
 .hero-actions {
