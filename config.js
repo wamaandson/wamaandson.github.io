@@ -1,0 +1,3 @@
+window.APP_CONFIG = {
+  API_URL: 'PASTE_URL_WEB_APP_EXEC_DI_SINI'
+};
