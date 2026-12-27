@@ -168,7 +168,7 @@ body {
   position: relative;
   min-height: var(--hero-min-height);
   display: flex;
-  align-items: center;
+  align-items: left;
   background: #0F172A;
   overflow: hidden;
 }
