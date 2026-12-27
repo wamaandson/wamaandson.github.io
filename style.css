@@ -168,7 +168,8 @@ body {
   position: relative;
   min-height: var(--hero-min-height);
   display: flex;
-  align-items: left;
+  align-items: center;
+  justify-content: flex-start;
   background: #0F172A;
   overflow: hidden;
 }
@@ -191,17 +192,15 @@ body {
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 740px;
-  padding: 56px 0;
+  width: 100%;
+  max-width: 1152px; /* sama dengan .container */
+  margin: 0 auto;
+  padding: 56px 20px; /* sama dengan padding kiri/kanan header */
 }
 
-.hero-title {
-  margin: 0 0 16px;
-  font-size: var(--hero-title-size);
-  font-weight: 900;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: #FFFFFF;
+.hero-title,
+.hero-sub {
+  max-width: 740px;
 }
 
 .hero-sub {
