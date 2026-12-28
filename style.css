@@ -401,6 +401,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-top: 28px;
   margin-bottom: 40px;
 }
 
