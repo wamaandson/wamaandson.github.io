@@ -423,7 +423,7 @@ body {
 .filter-slider-btn {
   flex: 0 0 34px;
   height: 34px;
-  border-radius: 6px;
+  border-radius: 50px;
   border: 1px solid var(--border-color);
   background: #FFFFFF;
   color: var(--text-main);
