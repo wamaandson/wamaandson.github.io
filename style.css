@@ -440,7 +440,7 @@ body {
 
 .filter-btn {
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: 50px;
   border: 1px solid var(--border-color);
   background: #FFFFFF;
   color: var(--text-muted);
