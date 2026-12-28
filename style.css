@@ -242,7 +242,7 @@ body {
   margin-left: auto;
   margin-right: auto;
   margin-top: 0px;      /* Pill vs Hero: naikkan kalau mau turun */
-  margin-bottom: 72px;  /* Pill vs Judul Service: naikkan kalau mau renggang */
+  margin-bottom: 150px;  /* Pill vs Judul Service: naikkan kalau mau renggang */
 }
 
 #services-container {
