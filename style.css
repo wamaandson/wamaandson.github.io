@@ -28,7 +28,7 @@ body {
   margin: 0;
   font-family: 'Sora', sans-serif;
   color: var(--text-main);
-  background: #FFFFFF;
+  background: #fcfbf3;
   -webkit-font-smoothing: antialiased;
   max-width: 100%;
   overflow-x: clip;
