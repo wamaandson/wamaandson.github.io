@@ -229,15 +229,20 @@ body {
 
 /* Services Section */
 .services-section {
-  padding: 32px 0 64px;
+  padding-top: 12px;
+  padding-bottom: 64px;
   background: #FFFFFF;
   overflow-x: clip;
 }
+
 /* Pill Filter Slider (Edge-fade, No Arrows) */
 .services-filter-wrap {
   position: relative;
   max-width: 1152px;
-  margin: 4px auto 72px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0px;      /* Pill vs Hero: naikkan kalau mau turun */
+  margin-bottom: 72px;  /* Pill vs Judul Service: naikkan kalau mau renggang */
 }
 
 #services-container {
@@ -331,7 +336,10 @@ body {
 .services-header {
   text-align: left;
   max-width: 820px;
-  margin: 0 0 48px;
+  margin-left: 0;
+  margin-right: auto;
+  margin-top: 0px;
+  margin-bottom: 48px;  /* Deskripsi vs Gambar/Kartu: naikkan kalau mau renggang */
 }
 
 .services-title {
