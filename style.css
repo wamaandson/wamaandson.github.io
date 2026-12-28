@@ -485,6 +485,15 @@ body {
     margin-top: 0px;
     margin-bottom: 60px;
   }
+  .nav-desktop {
+    display: none;
+  }
+
+   .burger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 
   .services-filter-wrap::before,
   .services-filter-wrap::after {
@@ -503,7 +512,7 @@ body {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .services-filter-wrap {
     max-width: 100%;
     margin-top: 0px;
