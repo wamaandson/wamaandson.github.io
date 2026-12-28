@@ -370,7 +370,7 @@ body {
 }
 
 .services-subtitle {
-  margin: 12px 0 12px;
+  margin: 8px 0 16px;
   font-size: 14px;
   font-weight: 700;
   color: var(--accent);
