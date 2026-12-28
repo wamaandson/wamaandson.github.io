@@ -400,7 +400,7 @@ body {
 .services-filter-wrap {
   position: relative;
   max-width: 1152px;
-  margin: 28px auto 40px;
+  margin: 40px auto 40px;
 }
 
 .services-filter-wrap::before,
