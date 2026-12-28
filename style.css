@@ -32,6 +32,13 @@ body {
   overflow-x: clip;
 }
 
+.site-header,
+.hero,
+.services-section {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 .container {
   max-width: 1152px;
   margin: 0 auto;
@@ -479,15 +486,40 @@ body {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 900px) {
+@media (max-width: 900px) and (orientation: landscape) {
   .services-filter-wrap {
     max-width: 100%;
     margin-top: 0px;
     margin-bottom: 60px;
   }
-  .nav-desktop {
-    display: none;
+ .header-inner {
+    gap: 10px;
+    padding: 0 12px;
   }
+
+.brand-logo {
+    height: 30px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .nav-desktop {
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .nav-desktop .btn-primary {
+    padding: 7px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .hero {
+    min-height: 280px;
+  }
+  
 
    .burger-btn {
     display: inline-flex;
