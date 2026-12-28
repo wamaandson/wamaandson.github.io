@@ -229,7 +229,7 @@ body {
 
 /* Services Section */
 .services-section {
-  padding-top: 12px;
+  padding-top: 120px;
   padding-bottom: 64px;
   background: #FFFFFF;
   overflow-x: clip;
@@ -242,7 +242,7 @@ body {
   margin-left: auto;
   margin-right: auto;
   margin-top: 0px;      /* Pill vs Hero: naikkan kalau mau turun */
-  margin-bottom: 150px;  /* Pill vs Judul Service: naikkan kalau mau renggang */
+  margin-bottom: 75px;  /* Pill vs Judul Service: naikkan kalau mau renggang */
 }
 
 #services-container {
