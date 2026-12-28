@@ -318,8 +318,7 @@ body {
 
 /* Dynamic Service Category Blocks & Cards */
 .service-category-block {
-  margin-bottom: 56px;
-  margin-top: 56px; 
+  margin-bottom: 90px;
 }
 
 .service-category-block:last-child {
