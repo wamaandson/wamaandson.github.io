@@ -130,7 +130,7 @@ body {
 .burger-btn {
   display: none;
   background: transparent;
-  border: 1px solid var(--border-color);
+  border: 0px solid var(--border-color);
   border-radius: 6px;
   padding: 6px 8px;
   color: var(--text-main);
@@ -319,6 +319,7 @@ body {
 /* Dynamic Service Category Blocks & Cards */
 .service-category-block {
   margin-bottom: 56px;
+  margin-top: 56px; 
 }
 
 .service-category-block:last-child {
