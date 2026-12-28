@@ -229,8 +229,8 @@ body {
 
 /* Services Section */
 .services-section {
-  padding-top: 70px;
-  padding-bottom: 120px;
+  padding-top: 30px;
+  padding-bottom: 60px;
   background: #FFFFFF;
   overflow-x: clip;
 }
@@ -246,7 +246,7 @@ body {
 }
 
 #services-container {
-  padding-top: 12px;
+  padding-top: 120px;
 }
 
 .services-filter-wrap::before,
