@@ -213,7 +213,7 @@ body {
   width: 100%;
   max-width: 1152px;
   margin: 0 auto;
-  padding: 36px 20px;
+  padding: 36px 15px;
 }
 
 .hero-title {
@@ -236,7 +236,7 @@ body {
 .hero-sub {
   font-size: var(--hero-sub-size);
   line-height: 1.6;
-  margin: 0 0 34px;
+  margin: 0 0 44px;
 }
 
 .hero-actions {
