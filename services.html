@@ -65,27 +65,14 @@
   <button type="button" id="filter-next" class="filter-slider-btn" aria-label="Geser ke kanan">&#8250;</button>
 </div>
   
-       <section class="services-section">
+  <section class="services-section">
     <div class="container">
       <div id="services-filter" class="services-filter"></div>
       <div id="services-container">
         <div class="services-status">Memuat daftar layanan...</div>
       </div>
     </div>
-
-       const prevBtn = document.getElementById('filter-prev');
-const nextBtn = document.getElementById('filter-next');
-
-prevBtn.addEventListener('click', () => {
-  filterBar.scrollBy({ left: -240, behavior: 'smooth' });
-});
-
-nextBtn.addEventListener('click', () => {
-  filterBar.scrollBy({ left: 240, behavior: 'smooth' });
-});
-
-       
-       </section>
+  </section>
 
   <section class="value-strip">
     <div class="container value-grid">
@@ -144,7 +131,11 @@ nextBtn.addEventListener('click', () => {
     (function () {
       const container = document.getElementById('services-container');
       const filterBar = document.getElementById('services-filter');
+      const prevBtn = document.getElementById('filter-prev');
+      const nextBtn = document.getElementById('filter-next');
       const apiUrl = window.APP_CONFIG && window.APP_CONFIG.API_URL;
+
+      if (!container || !filterBar) return;
 
       if (!apiUrl || apiUrl.includes('PASTE_URL_WEB_APP')) {
         container.innerHTML = '<div class="services-status">URL Google Apps Script belum diisi di <code>config.js</code>.</div>';
@@ -179,6 +170,10 @@ nextBtn.addEventListener('click', () => {
             const id = btn.getAttribute('data-id');
             renderFilter(id);
             renderServices(id);
+            const activeBtn = filterBar.querySelector(`.filter-btn[data-id="${CSS.escape(id)}"]`);
+            if (activeBtn) {
+              activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
           });
         });
       }
@@ -186,7 +181,7 @@ nextBtn.addEventListener('click', () => {
       function renderServices(activeId) {
         const catsToShow = activeId === 'all'
           ? allCategories
-          : allCategories.filter(c => c.id_layanan === activeId);
+          : allCategories.filter(c => String(c.id_layanan) === String(activeId));
 
         if (!catsToShow.length) {
           container.innerHTML = '<div class="services-status">Belum ada layanan yang aktif.</div>';
@@ -217,6 +212,15 @@ nextBtn.addEventListener('click', () => {
         }).join('');
       }
 
+      if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+          filterBar.scrollBy({ left: -240, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', () => {
+          filterBar.scrollBy({ left: 240, behavior: 'smooth' });
+        });
+      }
+
       fetch(`${apiUrl}?type=services`)
         .then(res => res.json())
         .then(data => {
@@ -228,23 +232,9 @@ nextBtn.addEventListener('click', () => {
         .catch(() => {
           container.innerHTML = '<div class="services-status">Gagal memuat data layanan dari Spreadsheet.</div>';
         });
-      const prevBtn = document.getElementById('filter-prev');
-      const nextBtn = document.getElementById('filter-next');
-
-      if (prevBtn && nextBtn) {
-        prevBtn.addEventListener('click', () => {
-          filterBar.scrollBy({ left: -240, behavior: 'smooth' });
-        });
-
-        nextBtn.addEventListener('click', () => {
-          filterBar.scrollBy({ left: 240, behavior: 'smooth' });
-        });
-      }
-
-
-      
     })();
   </script>
+
 
   
 </body>
