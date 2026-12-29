@@ -129,6 +129,12 @@
       const nextBtn = document.getElementById('filter-next');
       const apiUrl = window.APP_CONFIG && window.APP_CONFIG.API_URL;
 
+      const overlay = document.getElementById('service-sheet-overlay');
+      const sheet = document.getElementById('service-sheet');
+      const sheetHeader = document.getElementById('sheet-header');
+      const sheetClose = document.getElementById('sheet-close');
+      const sheetExpandLabel = document.getElementById('sheet-expand-label');
+
       if (!container || !filterBar) return;
 
       if (!apiUrl || apiUrl.includes('PASTE_URL_WEB_APP')) {
@@ -138,6 +144,7 @@
 
       let allCategories = [];
       let allItems = [];
+      let closeTimer = null;
 
       function esc(str) {
         return String(str || '')
@@ -184,14 +191,17 @@
 
         container.innerHTML = catsToShow.map(cat => {
           const subItems = allItems.filter(it => String(it.id_layanan) === String(cat.id_layanan));
-          const cardsHtml = subItems.map(item => `
-            <article class="service-card">           
-              ${item.url_gambar ? `<img src="${esc(item.url_gambar)}" alt="${esc(item.nama_sub)}" class="service-card-img" referrerpolicy="no-referrer" loading="lazy" />` : ''}
-              <h3>${esc(item.nama_sub)}</h3>
-              <p>${esc(item.deskripsi_singkat)}</p>
-              <a href="${esc(item.link_detail || 'kontak.html')}" class="service-more">Baca selengkapnya &#9656;</a>
-            </article>
-          `).join('');
+          const cardsHtml = subItems.map(item => {
+            const detailUrl = `detail-layanan.html?layanan=${encodeURIComponent(item.id_layanan)}&sub=${encodeURIComponent(item.urutan)}`;
+            return `
+              <article class="service-card">
+                ${item.url_gambar ? `<img src="${esc(item.url_gambar)}" alt="${esc(item.nama_sub)}" class="service-card-img" referrerpolicy="no-referrer" loading="lazy" />` : ''}
+                <h3>${esc(item.nama_sub)}</h3>
+                <p>${esc(item.deskripsi_singkat)}</p>
+                <a href="${esc(detailUrl)}" class="service-more" data-layanan="${esc(item.id_layanan)}" data-sub="${esc(item.urutan)}">Baca selengkapnya &#9656;</a>
+              </article>
+            `;
+          }).join('');
 
           return `
             <div class="service-category-block" id="${esc(cat.id_layanan)}">
@@ -205,6 +215,73 @@
           `;
         }).join('');
       }
+
+      function openSheet(item) {
+        if (!overlay || !sheet) return;
+        clearTimeout(closeTimer);
+
+        const sheetImg = document.getElementById('sheet-img');
+        const sheetTitle = document.getElementById('sheet-title');
+        const sheetDesc = document.getElementById('sheet-desc');
+        const sheetContent = document.getElementById('sheet-content');
+
+        sheetImg.src = item.url_gambar || './hero-banner.jpg';
+        sheetImg.alt = item.nama_sub || '';
+        sheetTitle.textContent = item.nama_sub || '';
+        sheetDesc.textContent = item.deskripsi_singkat || '';
+        sheetContent.innerHTML = item.konten_detail || `<p>${esc(item.deskripsi_singkat || '')}</p>`;
+
+        sheet.classList.remove('expanded');
+        if (sheetExpandLabel) sheetExpandLabel.textContent = 'Ketuk untuk layar penuh';
+
+        overlay.hidden = false;
+        requestAnimationFrame(() => overlay.classList.add('open'));
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeSheet() {
+        if (!overlay || !sheet) return;
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        closeTimer = setTimeout(() => {
+          overlay.hidden = true;
+          sheet.classList.remove('expanded');
+        }, 280);
+      }
+
+      container.addEventListener('click', (e) => {
+        const link = e.target.closest('.service-more');
+        if (!link) return;
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const item = allItems.find(it =>
+            String(it.id_layanan) === String(link.dataset.layanan) &&
+            String(it.urutan) === String(link.dataset.sub)
+          );
+          if (item) openSheet(item);
+        }
+      });
+
+      if (sheetHeader && sheet) {
+        sheetHeader.addEventListener('click', (e) => {
+          if (e.target.closest('#sheet-close')) return;
+          const isFull = sheet.classList.toggle('expanded');
+          if (sheetExpandLabel) {
+            sheetExpandLabel.textContent = isFull ? 'Ketuk untuk kecilkan' : 'Ketuk untuk layar penuh';
+          }
+        });
+      }
+
+      if (sheetClose) sheetClose.addEventListener('click', closeSheet);
+      if (overlay) {
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) closeSheet();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay && !overlay.hidden) closeSheet();
+      });
 
       if (prevBtn && nextBtn) {
         prevBtn.addEventListener('click', () => {
@@ -228,6 +305,7 @@
         });
     })();
   </script>
+
 
 <!-- Mobile Bottom Sheet Modal -->
 <div id="service-sheet-overlay" class="sheet-overlay" hidden>
