@@ -629,3 +629,16 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.sheet-overlay[hidden] {
+  display: none;
+}
+
+.sheet-overlay:not(.open) {
+  pointer-events: none;
+}
+
+.sheet-overlay.open {
+  pointer-events: auto;
+}
+
