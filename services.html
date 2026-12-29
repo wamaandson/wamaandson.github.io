@@ -47,8 +47,8 @@
     <div class="hero-overlay"></div>
     <div class="container hero-content">
       <h1 class="hero-title">Solusi Jasa, Konstruksi &amp; Pengadaan Terintegrasi</h1>
-            <p class="hero-sub">
-       Menyediakan layanan teknis komprehensif mulai dari jasa, pengadaan material industri, penyediaan tenaga ahli hingga manajemen alat berat, dirancang untuk memastikan efisiensi dan keandalan operasional proyek industri Anda.
+      <p class="hero-sub">
+        Menyediakan layanan teknis komprehensif mulai dari jasa, pengadaan material industri, penyediaan tenaga ahli hingga manajemen alat berat, dirancang untuk memastikan efisiensi dan keandalan operasional proyek industri Anda.
       </p>
       <div class="hero-actions">
         <a href="proyek.html" class="btn-primary">
@@ -61,7 +61,9 @@
 
   <section class="services-section">
     <div class="container">
-      <div id="services-filter" class="services-filter"></div>
+      <div class="services-filter-wrap">
+        <div id="services-filter" class="services-filter"></div>
+      </div>
       <div id="services-container">
         <div class="services-status">Memuat daftar layanan...</div>
       </div>
@@ -108,19 +110,46 @@
     </div>
   </footer>
 
+  <!-- Mobile Bottom Sheet Modal -->
+  <div id="service-sheet-overlay" class="sheet-overlay" hidden>
+    <div id="service-sheet" class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div id="sheet-header" class="sheet-header" title="Ketuk untuk layar penuh">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header-row">
+          <span id="sheet-expand-label" class="sheet-hint">Ketuk untuk layar penuh</span>
+          <button id="sheet-close" type="button" class="sheet-close" aria-label="Tutup">&times;</button>
+        </div>
+      </div>
+
+      <div class="sheet-scroll">
+        <img id="sheet-img" src="" alt="" class="sheet-hero-img" referrerpolicy="no-referrer" />
+        <div class="sheet-body">
+          <h2 id="sheet-title"></h2>
+          <p id="sheet-desc" class="sheet-desc"></p>
+          <div id="sheet-content" class="detail-rich-content"></div>
+          <a href="kontak.html" class="btn-primary sheet-cta">Konsultasikan Kebutuhan Proyek</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    btn = document.getElementById('burger-btn');
-    nav = document.getElementById('nav-mobile');
-    const icon = document.getElementById('burger-icon');
-    btn.addEventListener('click', () => {
-      const open = !nav.classList.contains('open');
-      nav.classList.toggle('open', open);
-      btn.setAttribute('aria-expanded', String(open));
-      icon.textContent = open ? 'close' : 'menu';
-    });
+    (function () {
+      const burgerBtn = document.getElementById('burger-btn');
+      const mobileNav = document.getElementById('nav-mobile');
+      const burgerIcon = document.getElementById('burger-icon');
+      if (burgerBtn && mobileNav) {
+        burgerBtn.addEventListener('click', () => {
+          const isOpen = !mobileNav.classList.contains('open');
+          mobileNav.classList.toggle('open', isOpen);
+          burgerBtn.setAttribute('aria-expanded', String(isOpen));
+          if (burgerIcon) burgerIcon.textContent = isOpen ? 'close' : 'menu';
+        });
+      }
+    })();
   </script>
 
-    <script src="./config.js"></script>
+  <script src="./config.js"></script>
   <script>
     (function () {
       const container = document.getElementById('services-container');
@@ -129,11 +158,15 @@
       const nextBtn = document.getElementById('filter-next');
       const apiUrl = window.APP_CONFIG && window.APP_CONFIG.API_URL;
 
-      overlay = document.getElementById('service-sheet-overlay');
-      sheet = document.getElementById('service-sheet');
-      sheetHeader = document.getElementById('sheet-header');
-      sheetClose = document.getElementById('sheet-close');
-      sheetExpandLabel = document.getElementById('sheet-expand-label');
+      const overlay = document.getElementById('service-sheet-overlay');
+      const sheet = document.getElementById('service-sheet');
+      const sheetHeader = document.getElementById('sheet-header');
+      const sheetClose = document.getElementById('sheet-close');
+      const sheetExpandLabel = document.getElementById('sheet-expand-label');
+      const sheetImg = document.getElementById('sheet-img');
+      const sheetTitle = document.getElementById('sheet-title');
+      const sheetDesc = document.getElementById('sheet-desc');
+      const sheetContent = document.getElementById('sheet-content');
 
       if (!container || !filterBar) return;
 
@@ -145,6 +178,7 @@
       let allCategories = [];
       let allItems = [];
       let closeTimer = null;
+      let activeFilterId = 'all';
 
       function esc(str) {
         return String(str || '')
@@ -154,24 +188,31 @@
           .replace(/"/g, '&quot;');
       }
 
+      function normalizeKey(val) {
+        return String(val ?? '').trim().toLowerCase();
+      }
+
       function renderFilter(activeId) {
-        buttons = [
+        const buttons = [
           `<button type="button" class="filter-btn ${activeId === 'all' ? 'active' : ''}" data-id="all">Semua Layanan</button>`
         ];
+
         allCategories.forEach(cat => {
-          isActive = activeId === cat.id_layanan;
+          const isActive = normalizeKey(activeId) === normalizeKey(cat.id_layanan);
           buttons.push(
             `<button type="button" class="filter-btn ${isActive ? 'active' : ''}" data-id="${esc(cat.id_layanan)}">${esc(cat.nama_layanan)}</button>`
           );
         });
+
         filterBar.innerHTML = buttons.join('');
 
         filterBar.querySelectorAll('.filter-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            id = btn.getAttribute('data-id');
+            const id = btn.getAttribute('data-id') || 'all';
+            activeFilterId = id;
             renderFilter(id);
             renderServices(id);
-            activeBtn = filterBar.querySelector(`.filter-btn[data-id="${CSS.escape(id)}"]`);
+            const activeBtn = filterBar.querySelector(`.filter-btn[data-id="${CSS.escape(id)}"]`);
             if (activeBtn) {
               activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             }
@@ -180,9 +221,9 @@
       }
 
       function renderServices(activeId) {
-        catsToShow = activeId === 'all'
+        const catsToShow = activeId === 'all'
           ? allCategories
-          : allCategories.filter(c => String(c.id_layanan) === String(activeId));
+          : allCategories.filter(c => normalizeKey(c.id_layanan) === normalizeKey(activeId));
 
         if (!catsToShow.length) {
           container.innerHTML = '<div class="services-status">Belum ada layanan yang aktif.</div>';
@@ -190,9 +231,9 @@
         }
 
         container.innerHTML = catsToShow.map(cat => {
-          subItems = allItems.filter(it => String(it.id_layanan) === String(cat.id_layanan));
-          cardsHtml = subItems.map(item => {
-            detailUrl = `detail-layanan.html?layanan=${encodeURIComponent(item.id_layanan)}&sub=${encodeURIComponent(item.urutan)}`;
+          const subItems = allItems.filter(it => normalizeKey(it.id_layanan) === normalizeKey(cat.id_layanan));
+          const cardsHtml = subItems.map(item => {
+            const detailUrl = `detail-layanan.html?layanan=${encodeURIComponent(item.id_layanan)}&sub=${encodeURIComponent(item.urutan)}`;
             return `
               <article class="service-card">
                 ${item.url_gambar ? `<img src="${esc(item.url_gambar)}" alt="${esc(item.nama_sub)}" class="service-card-img" referrerpolicy="no-referrer" loading="lazy" />` : ''}
@@ -217,27 +258,30 @@
       }
 
       function openSheet(item) {
-        if (!overlay || !sheet) return;
+        if (!overlay || !sheet) return false;
         clearTimeout(closeTimer);
 
-        sheetImg = document.getElementById('sheet-img');
-        sheetTitle = document.getElementById('sheet-title');
-        sheetDesc = document.getElementById('sheet-desc');
-        sheetContent = document.getElementById('sheet-content');
-
-        sheetImg.src = item.url_gambar || './hero-banner.jpg';
-        sheetImg.alt = item.nama_sub || '';
-        sheetTitle.textContent = item.nama_sub || '';
-        sheetDesc.textContent = item.deskripsi_singkat || '';
-        sheetContent.innerHTML = item.konten_detail || `<p>${esc(item.deskripsi_singkat || '')}</p>`;
+        if (sheetImg) {
+          sheetImg.src = item.url_gambar || './hero-banner.jpg';
+          sheetImg.alt = item.nama_sub || '';
+        }
+        if (sheetTitle) sheetTitle.textContent = item.nama_sub || '';
+        if (sheetDesc) sheetDesc.textContent = item.deskripsi_singkat || '';
+        if (sheetContent) {
+          sheetContent.innerHTML = item.konten_detail || `<p>${esc(item.deskripsi_singkat || '')}</p>`;
+        }
 
         sheet.classList.remove('expanded');
         if (sheetExpandLabel) sheetExpandLabel.textContent = 'Ketuk untuk layar penuh';
 
         overlay.hidden = false;
-        overlay.hidden = false;
-        requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('open')));
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            overlay.classList.add('open');
+          });
+        });
         document.body.style.overflow = 'hidden';
+        return true;
       }
 
       function closeSheet() {
@@ -250,31 +294,33 @@
         }, 280);
       }
 
-          container.addEventListener('click', (e) => {
-  const link = e.target.closest('.service-more');
-  if (!link) return;
+      container.addEventListener('click', (e) => {
+        const link = e.target.closest('.service-more');
+        if (!link) return;
 
-  if (!window.matchMedia('(max-width: 768px)').matches) return;
+        if (!window.matchMedia('(max-width: 768px)').matches) return;
 
-  const targetLayanan = String(link.dataset.layanan || '').trim().toLowerCase();
-  const targetSub = String(link.dataset.sub || '').trim().toLowerCase();
+        const targetLayanan = normalizeKey(link.dataset.layanan);
+        const targetSub = normalizeKey(link.dataset.sub);
 
-  const item = allItems.find(it =>
-    String(it.id_layanan || '').trim().toLowerCase() === targetLayanan &&
-    String(it.urutan ?? it.sub ?? '').trim().toLowerCase() === targetSub
-  );
+        const item = allItems.find(it =>
+          normalizeKey(it.id_layanan) === targetLayanan &&
+          normalizeKey(it.urutan ?? it.sub) === targetSub
+        );
 
-  if (!item) return; // biarkan browser buka detail-layanan.html jika tidak cocok
+        if (!item) return;
 
-  e.preventDefault();
-  openSheet(item);
-});
-
+        e.preventDefault();
+        const opened = openSheet(item);
+        if (!opened) {
+          window.location.href = link.href;
+        }
+      });
 
       if (sheetHeader && sheet) {
         sheetHeader.addEventListener('click', (e) => {
           if (e.target.closest('#sheet-close')) return;
-          isFull = sheet.classList.toggle('expanded');
+          const isFull = sheet.classList.toggle('expanded');
           if (sheetExpandLabel) {
             sheetExpandLabel.textContent = isFull ? 'Ketuk untuk kecilkan' : 'Ketuk untuk layar penuh';
           }
@@ -304,41 +350,15 @@
       fetch(`${apiUrl}?type=services`)
         .then(res => res.json())
         .then(data => {
-          allCategories = data.categories || [];
-          allItems = data.items || [];
-          renderFilter('all');
-          renderServices('all');
+          allCategories = Array.isArray(data.categories) ? data.categories : [];
+          allItems = Array.isArray(data.items) ? data.items : [];
+          renderFilter(activeFilterId);
+          renderServices(activeFilterId);
         })
         .catch(() => {
           container.innerHTML = '<div class="services-status">Gagal memuat data layanan dari Spreadsheet.</div>';
         });
     })();
   </script>
-
-
-<!-- Mobile Bottom Sheet Modal -->
-<div id="service-sheet-overlay" class="sheet-overlay" hidden>
-  <div id="service-sheet" class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <div id="sheet-header" class="sheet-header" title="Ketuk untuk layar penuh">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header-row">
-        <span id="sheet-expand-label" class="sheet-hint">Ketuk untuk layar penuh</span>
-        <button id="sheet-close" type="button" class="sheet-close" aria-label="Tutup">&times;</button>
-      </div>
-    </div>
-
-    <div class="sheet-scroll">
-      <img id="sheet-img" src="" alt="" class="sheet-hero-img" referrerpolicy="no-referrer" />
-      <div class="sheet-body">
-        <h2 id="sheet-title"></h2>
-        <p id="sheet-desc" class="sheet-desc"></p>
-        <div id="sheet-content" class="detail-rich-content"></div>
-        <a href="kontak.html" class="btn-primary sheet-cta">Konsultasikan Kebutuhan Proyek</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-  
 </body>
 </html>
