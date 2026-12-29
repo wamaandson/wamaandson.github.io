@@ -109,8 +109,8 @@
   </footer>
 
   <script>
-    const btn = document.getElementById('burger-btn');
-    const nav = document.getElementById('nav-mobile');
+    btn = document.getElementById('burger-btn');
+    nav = document.getElementById('nav-mobile');
     const icon = document.getElementById('burger-icon');
     btn.addEventListener('click', () => {
       const open = !nav.classList.contains('open');
@@ -129,11 +129,11 @@
       const nextBtn = document.getElementById('filter-next');
       const apiUrl = window.APP_CONFIG && window.APP_CONFIG.API_URL;
 
-      const overlay = document.getElementById('service-sheet-overlay');
-      const sheet = document.getElementById('service-sheet');
-      const sheetHeader = document.getElementById('sheet-header');
-      const sheetClose = document.getElementById('sheet-close');
-      const sheetExpandLabel = document.getElementById('sheet-expand-label');
+      overlay = document.getElementById('service-sheet-overlay');
+      sheet = document.getElementById('service-sheet');
+      sheetHeader = document.getElementById('sheet-header');
+      sheetClose = document.getElementById('sheet-close');
+      sheetExpandLabel = document.getElementById('sheet-expand-label');
 
       if (!container || !filterBar) return;
 
@@ -155,11 +155,11 @@
       }
 
       function renderFilter(activeId) {
-        const buttons = [
+        buttons = [
           `<button type="button" class="filter-btn ${activeId === 'all' ? 'active' : ''}" data-id="all">Semua Layanan</button>`
         ];
         allCategories.forEach(cat => {
-          const isActive = activeId === cat.id_layanan;
+          isActive = activeId === cat.id_layanan;
           buttons.push(
             `<button type="button" class="filter-btn ${isActive ? 'active' : ''}" data-id="${esc(cat.id_layanan)}">${esc(cat.nama_layanan)}</button>`
           );
@@ -168,10 +168,10 @@
 
         filterBar.querySelectorAll('.filter-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-id');
+            id = btn.getAttribute('data-id');
             renderFilter(id);
             renderServices(id);
-            const activeBtn = filterBar.querySelector(`.filter-btn[data-id="${CSS.escape(id)}"]`);
+            activeBtn = filterBar.querySelector(`.filter-btn[data-id="${CSS.escape(id)}"]`);
             if (activeBtn) {
               activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             }
@@ -180,7 +180,7 @@
       }
 
       function renderServices(activeId) {
-        const catsToShow = activeId === 'all'
+        catsToShow = activeId === 'all'
           ? allCategories
           : allCategories.filter(c => String(c.id_layanan) === String(activeId));
 
@@ -190,9 +190,9 @@
         }
 
         container.innerHTML = catsToShow.map(cat => {
-          const subItems = allItems.filter(it => String(it.id_layanan) === String(cat.id_layanan));
-          const cardsHtml = subItems.map(item => {
-            const detailUrl = `detail-layanan.html?layanan=${encodeURIComponent(item.id_layanan)}&sub=${encodeURIComponent(item.urutan)}`;
+          subItems = allItems.filter(it => String(it.id_layanan) === String(cat.id_layanan));
+          cardsHtml = subItems.map(item => {
+            detailUrl = `detail-layanan.html?layanan=${encodeURIComponent(item.id_layanan)}&sub=${encodeURIComponent(item.urutan)}`;
             return `
               <article class="service-card">
                 ${item.url_gambar ? `<img src="${esc(item.url_gambar)}" alt="${esc(item.nama_sub)}" class="service-card-img" referrerpolicy="no-referrer" loading="lazy" />` : ''}
@@ -220,10 +220,10 @@
         if (!overlay || !sheet) return;
         clearTimeout(closeTimer);
 
-        const sheetImg = document.getElementById('sheet-img');
-        const sheetTitle = document.getElementById('sheet-title');
-        const sheetDesc = document.getElementById('sheet-desc');
-        const sheetContent = document.getElementById('sheet-content');
+        sheetImg = document.getElementById('sheet-img');
+        sheetTitle = document.getElementById('sheet-title');
+        sheetDesc = document.getElementById('sheet-desc');
+        sheetContent = document.getElementById('sheet-content');
 
         sheetImg.src = item.url_gambar || './hero-banner.jpg';
         sheetImg.alt = item.nama_sub || '';
@@ -249,23 +249,29 @@
         }, 280);
       }
 
-      container.addEventListener('click', (e) => {
+            container.addEventListener('click', (e) => {
         const link = e.target.closest('.service-more');
         if (!link) return;
-        if (window.innerWidth <= 768) {
+        const isMobileView = window.matchMedia('(max-width: 768px)').matches;
+        if (isMobileView) {
           e.preventDefault();
           const item = allItems.find(it =>
             String(it.id_layanan) === String(link.dataset.layanan) &&
             String(it.urutan) === String(link.dataset.sub)
           );
-          if (item) openSheet(item);
+          if (item) {
+            openSheet(item);
+          } else {
+            window.location.href = link.href;
+          }
         }
       });
+
 
       if (sheetHeader && sheet) {
         sheetHeader.addEventListener('click', (e) => {
           if (e.target.closest('#sheet-close')) return;
-          const isFull = sheet.classList.toggle('expanded');
+          isFull = sheet.classList.toggle('expanded');
           if (sheetExpandLabel) {
             sheetExpandLabel.textContent = isFull ? 'Ketuk untuk kecilkan' : 'Ketuk untuk layar penuh';
           }
