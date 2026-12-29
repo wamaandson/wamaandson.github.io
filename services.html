@@ -235,7 +235,8 @@
         if (sheetExpandLabel) sheetExpandLabel.textContent = 'Ketuk untuk layar penuh';
 
         overlay.hidden = false;
-        requestAnimationFrame(() => overlay.classList.add('open'));
+        overlay.hidden = false;
+        requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('open')));
         document.body.style.overflow = 'hidden';
       }
 
