@@ -404,7 +404,7 @@ body {
   width: 100%;
   height: 180px;
   object-fit: cover;
-  border-radius: 5px;
+  border-radius: 5px 5px 0 0;
   margin-bottom: 14px;
   background: #F1F5F9;
   display: block;
@@ -412,7 +412,7 @@ body {
 
 .service-card h3 {
   margin: 0 0 8px;
-  padding: 0 12px;
+  padding: 0 18px;
   font-size: 17px;
   font-weight: 700;
   line-height: 1.3;
@@ -421,7 +421,7 @@ body {
 
 .service-card p {
   margin: 0 0 14px;
-  padding: 0 12px;
+  padding: 0 18px;
   font-size: 13px;
   line-height: 1.6;
   color: var(--text-muted);
