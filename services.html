@@ -249,23 +249,30 @@
         }, 280);
       }
 
-            container.addEventListener('click', (e) => {
-        const link = e.target.closest('.service-more');
-        if (!link) return;
-        const isMobileView = window.matchMedia('(max-width: 768px)').matches;
-        if (isMobileView) {
-          e.preventDefault();
-          const item = allItems.find(it =>
-            String(it.id_layanan) === String(link.dataset.layanan) &&
-            String(it.urutan) === String(link.dataset.sub)
-          );
-          if (item) {
-            openSheet(item);
-          } else {
-            window.location.href = link.href;
-          }
-        }
-      });
+           container.addEventListener('click', (e) => {
+  const link = e.target.closest('.service-more');
+  if (!link) return;
+
+  const isMobileView = window.matchMedia('(max-width: 768px)').matches;
+  if (!isMobileView) return;
+
+  e.preventDefault();
+
+  const targetLayanan = String(link.dataset.layanan || '').trim();
+  const targetSub = String(link.dataset.sub || '').trim();
+
+  const item = allItems.find(it =>
+    String(it.id_layanan || '').trim() === targetLayanan &&
+    String(it.urutan || '').trim() === targetSub
+  );
+
+  if (item && typeof openSheet === 'function') {
+    openSheet(item);
+  } else {
+    window.location.href = link.href;
+  }
+});
+
 
 
       if (sheetHeader && sheet) {
