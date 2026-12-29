@@ -249,30 +249,25 @@
         }, 280);
       }
 
-           container.addEventListener('click', (e) => {
+          container.addEventListener('click', (e) => {
   const link = e.target.closest('.service-more');
   if (!link) return;
 
-  const isMobileView = window.matchMedia('(max-width: 768px)').matches;
-  if (!isMobileView) return;
+  if (!window.matchMedia('(max-width: 768px)').matches) return;
 
-  e.preventDefault();
-
-  const targetLayanan = String(link.dataset.layanan || '').trim();
-  const targetSub = String(link.dataset.sub || '').trim();
+  const targetLayanan = String(link.dataset.layanan || '').trim().toLowerCase();
+  const targetSub = String(link.dataset.sub || '').trim().toLowerCase();
 
   const item = allItems.find(it =>
-    String(it.id_layanan || '').trim() === targetLayanan &&
-    String(it.urutan || '').trim() === targetSub
+    String(it.id_layanan || '').trim().toLowerCase() === targetLayanan &&
+    String(it.urutan ?? it.sub ?? '').trim().toLowerCase() === targetSub
   );
 
-  if (item && typeof openSheet === 'function') {
-    openSheet(item);
-  } else {
-    window.location.href = link.href;
-  }
-});
+  if (!item) return; // biarkan browser buka detail-layanan.html jika tidak cocok
 
+  e.preventDefault();
+  openSheet(item);
+});
 
 
       if (sheetHeader && sheet) {
