@@ -229,6 +229,28 @@
     })();
   </script>
 
+<!-- Mobile Bottom Sheet Modal -->
+<div id="service-sheet-overlay" class="sheet-overlay" hidden>
+  <div id="service-sheet" class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div id="sheet-header" class="sheet-header" title="Ketuk untuk layar penuh">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header-row">
+        <span id="sheet-expand-label" class="sheet-hint">Ketuk untuk layar penuh</span>
+        <button id="sheet-close" type="button" class="sheet-close" aria-label="Tutup">&times;</button>
+      </div>
+    </div>
+
+    <div class="sheet-scroll">
+      <img id="sheet-img" src="" alt="" class="sheet-hero-img" referrerpolicy="no-referrer" />
+      <div class="sheet-body">
+        <h2 id="sheet-title"></h2>
+        <p id="sheet-desc" class="sheet-desc"></p>
+        <div id="sheet-content" class="detail-rich-content"></div>
+        <a href="kontak.html" class="btn-primary sheet-cta">Konsultasikan Kebutuhan Proyek</a>
+      </div>
+    </div>
+  </div>
+</div>
 
   
 </body>
